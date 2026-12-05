@@ -13,10 +13,18 @@ Six English pages built with Astro and exported as static HTML.
 ## Update public content
 
 - Edit `src/data/profile.ts` for career, education and research. Keep the shared layout in `src/layouts/SiteLayout.astro` and base-aware links in `src/site.ts`.
-- Add approved artwork to `public/images/drawings/` and register its path and descriptive alt text in `src/data/drawings.ts`. The gallery is updated through the repository.
+- Add approved fallback artwork to `public/images/drawings/` and register its path and descriptive alt text in `src/data/drawings.ts`.
 - Add a presentation from the owner-approved workbook to `src/data/presentations.ts` with its title, event, date, year, type and an optional official URL. Keep entries within each year in reverse chronological order. Use `research: true` to also show a related item on Research. Record the source in `content-review.md`.
 - Replace `public/suyoung-kim-resume.pdf` with a separate one-page public export. Review the rendered page, extracted text, link targets and metadata before building. Keep the raw resume files outside `public/`.
 - After approval, copy only the original Norte II photo to `public/images/`. Set `project.photo` on the Samsung E&A record with the relative path, descriptive alt text and native dimensions. Record the approval and inspect the result at both widths.
+
+## Instagram gallery sync
+
+1. Connect the professional Instagram account `@sdanieldrawing` to a Meta app through Instagram API with Instagram Login. Generate a long-lived access token with the read permission `instagram_business_basic`.
+2. In the GitHub repository, add the token as the Actions secret `INSTAGRAM_ACCESS_TOKEN`. Renew it in GitHub before it expires.
+3. Set the repository default branch to `main` so GitHub runs the schedule from the deployment branch. In Actions, run **Deploy to GitHub Pages** on `main` to verify the first sync. Subsequent scheduled runs check Instagram every six hours.
+
+Each configured build fetches up to 12 recent photo posts or carousels with a photo and links them to the original posts. The build copies only image files and public post links into the site. Builds without a token use the selected artworks. A sync failure with a configured token stops deployment, preserving the last successful site.
 
 ## Design
 

@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '37 */6 * * *'
 
 permissions:
   contents: read
@@ -16,14 +18,27 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      instagram_configured: ${{ steps.instagram.outputs.configured }}
     steps:
       - uses: actions/checkout@v7
+      - name: Sync Instagram drawings
+        id: instagram
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          if [ -n "$INSTAGRAM_ACCESS_TOKEN" ]; then
+            node scripts/sync-instagram.mjs
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: withastro/action@v6
+        if: github.event_name != 'schedule' || steps.instagram.outputs.configured == 'true'
         with:
           node-version: 24
   deploy:
     runs-on: ubuntu-latest
     needs: build
+    if: github.event_name != 'schedule' || needs.build.outputs.instagram_configured == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -10,9 +10,9 @@ import { sitePath } from '../site';
   </div>
   <p class="intro">Pen drawings, urban sketches, and portraits.</p>
   <ul class="drawing-grid" aria-label="Selected drawings">
-    {drawings.map(({ image, alt }) => (
+    {drawings.map(({ image, alt, postUrl }) => (
       <li>
-        <a href={sitePath(image)} aria-label={`View larger image: ${alt}`}>
+        <a href={postUrl ?? sitePath(image)} aria-label={`${postUrl ? 'View on Instagram' : 'View larger image'}: ${alt}`}>
           <img src={sitePath(image)} alt={alt} decoding="async" />
         </a>
       </li>
