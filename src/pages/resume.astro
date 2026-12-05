@@ -14,11 +14,11 @@ import { contactEmail, sitePath } from '../site';
   <section class="section">
     <h2>Professional Experience</h2>
     <ul class="records">
-      {career.map(({ organization, url, formerName, role, period, remit }) => (
+      {career.map(({ organization, url, formerName, role, period, teamPlacement }) => (
         <li>
           <h3><a class="plain-link" href={url}>{organization}</a>{formerName && <span class="former-name"> · Formerly {formerName}</span>}</h3>
           <p>{role} · {period}</p>
-          {remit && <p>{remit}</p>}
+          {teamPlacement && <p>{teamPlacement}</p>}
         </li>
       ))}
     </ul>

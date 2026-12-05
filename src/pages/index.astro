@@ -40,10 +40,10 @@ import { contactEmail, linkedin, sitePath } from '../site';
       <section class="home-section">
         <h2>Professional Experience</h2>
         <ul class="summary-list">
-          {career.map(({ organization, url, formerName, role, period, remit }) => (
+          {career.map(({ organization, url, formerName, role, period, teamPlacement }) => (
             <li>
               <span class="period">{period}</span>
-              <div><strong><a class="plain-link" href={url}>{organization}</a></strong>{formerName && <span class="former-name"> · Formerly {formerName}</span>}<p>{role}{remit && <><br />{remit}</>}</p></div>
+              <div><strong><a class="plain-link" href={url}>{organization}</a></strong>{formerName && <span class="former-name"> · Formerly {formerName}</span>}<p>{role}{teamPlacement && <><br />{teamPlacement}</>}</p></div>
             </li>
           ))}
         </ul>

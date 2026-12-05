@@ -14,8 +14,7 @@ type ProfileImage = { path: string; alt: string; width: number; height: number }
 type CareerEntry = {
   organization: string;
   url: string;
-  remit?: string;
-  organizationNote?: string;
+  teamPlacement?: string;
   formerName?: string;
   role: string;
   period: string;
@@ -37,11 +36,10 @@ export const career: readonly CareerEntry[] = [
     organization: 'Hyundai Motor Company',
     url: institutionLinks.hyundai,
     role: 'Senior Strategy Manager, Open Innovation Strategy Team',
-    remit: 'Strategy & Technology Division · Hyundai Motor Group remit',
-    organizationNote: 'The Open Innovation Strategy Team has since moved to the Corporate Planning Division.',
+    teamPlacement: 'Team now in Corporate Planning Division (Strategy & Technology Division during his tenure)',
     period: '2020–2022',
     areas: ['Open innovation', 'Business development', 'Future mobility'],
-    description: 'Developed future mobility strategies for Hyundai Motor Group while employed by Hyundai Motor Company. The work included a vehicle foundry concept and applications for purpose-built vehicles. Worked with the investment team on startup meetings and initial reviews of potential opportunities.',
+    description: 'Developed future mobility strategies for Hyundai Motor Group. The work included a vehicle foundry concept and applications for purpose-built vehicles. Worked with the investment team on startup meetings and initial reviews of potential opportunities.',
   },
   {
     organization: 'Kearney',
