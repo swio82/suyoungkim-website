@@ -24,53 +24,55 @@ import { linkedin, sitePath } from '../site';
         </ul>
       </div>
     </header>
-    <section class="profile-bio">
-      <h2>About Me</h2>
-      <p>I lead the Application and Technology Planning Part within the Foundry Business of Samsung Electronics’ Device Solutions (DS) Division. My experience spans technology strategy and business development, with a focus on evaluating new markets and identifying opportunities for growth.</p>
-      <p>At Korea University’s <a href={research.labUrl}>Smart Operations Laboratory</a>, I study how semiconductor foundries can allocate production capacity and choose which products to make. I use operations research to understand how market opportunities and manufacturing constraints shape those decisions.</p>
-    </section>
+    <div class="profile-content">
+      <section class="profile-bio">
+        <h2>About Suyoung Kim</h2>
+        <p>Suyoung Kim leads the Application and Technology Planning Part within the Foundry Business of Samsung Electronics’ Device Solutions (DS) Division. His work focuses on evaluating emerging markets and identifying opportunities for business growth.</p>
+        <p>He is a doctoral researcher in Management of Technology at Korea University and a member of the <a href={research.labUrl}>Smart Operations Laboratory</a>. He uses operations research to study how semiconductor foundries allocate manufacturing capacity and choose their product mix as demand and production constraints vary across markets.</p>
+      </section>
+      <section class="home-section">
+        <h2>Professional Experience</h2>
+        <ul class="summary-list">
+          {career.map(({ organization, formerName, role, period }) => (
+            <li>
+              <span class="period">{period}</span>
+              <div><strong>{organization}</strong>{formerName && <span class="former-name"> · Formerly {formerName}</span>}<p>{role}</p></div>
+            </li>
+          ))}
+        </ul>
+        <a href={sitePath('professional/')}>View professional experience</a>
+      </section>
+      <section class="home-section">
+        <h2>Education</h2>
+        <ul class="summary-list">
+          {education.map(({ institution, program, period }) => (
+            <li>
+              <span class="period">{period}</span>
+              <div><strong>{institution}</strong><p>{program}</p></div>
+            </li>
+          ))}
+        </ul>
+        <a href={sitePath('research/#education')}>Academic background</a>
+      </section>
+      <section class="home-section">
+        <h2>Research Interests</h2>
+        <ul class="topics">
+          {research.interests.map((interest) => <li>{interest}</li>)}
+        </ul>
+        <a href={sitePath('research/')}>Explore research</a>
+      </section>
+      <section class="home-section">
+        <h2>Selected Presentations</h2>
+        <ul class="summary-list">
+          {presentations.slice(0, 3).map(({ title, event, date, dateLabel, url }) => (
+            <li>
+              <time class="period" datetime={date}>{dateLabel}</time>
+              <div><strong>{url ? <a href={url}>{title}</a> : title}</strong>{event && <p>{event}</p>}</div>
+            </li>
+          ))}
+        </ul>
+        <a href={sitePath('presentations/')}>View all presentations</a>
+      </section>
+    </div>
   </div>
-  <section class="home-section">
-    <h2>Professional Experience</h2>
-    <ul class="summary-list">
-      {career.map(({ organization, formerName, role, period }) => (
-        <li>
-          <span class="period">{period}</span>
-          <div><strong>{organization}</strong>{formerName && <span class="former-name"> · Formerly {formerName}</span>}<p>{role}</p></div>
-        </li>
-      ))}
-    </ul>
-    <a href={sitePath('professional/')}>View professional experience</a>
-  </section>
-  <section class="home-section">
-    <h2>Education</h2>
-    <ul class="summary-list">
-      {education.map(({ institution, program, period }) => (
-        <li>
-          <span class="period">{period}</span>
-          <div><strong>{institution}</strong><p>{program}</p></div>
-        </li>
-      ))}
-    </ul>
-    <a href={sitePath('research/#education')}>Academic background</a>
-  </section>
-  <section class="home-section">
-    <h2>Research Interests</h2>
-    <ul class="topics">
-      {research.interests.map((interest) => <li>{interest}</li>)}
-    </ul>
-    <a href={sitePath('research/')}>Explore research</a>
-  </section>
-  <section class="home-section">
-    <h2>Selected Presentations</h2>
-    <ul class="summary-list">
-      {presentations.slice(0, 3).map(({ title, event, date, dateLabel, url }) => (
-        <li>
-          <time class="period" datetime={date}>{dateLabel}</time>
-          <div><strong>{url ? <a href={url}>{title}</a> : title}</strong>{event && <p>{event}</p>}</div>
-        </li>
-      ))}
-    </ul>
-    <a href={sitePath('presentations/')}>View all presentations</a>
-  </section>
 </SiteLayout>

@@ -35,10 +35,14 @@ h2 { font-size: clamp(1.25rem, 1.09rem + .45vw, 1.5rem); margin-bottom: .65rem; 
 h3, .role { font-size: 1rem; font-weight: 650; }
 .intro { color: var(--muted); }
 
-.profile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: clamp(2rem, 5vw, 4rem); }
+.profile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: start; }
 .profile h1 { font-size: clamp(2rem, 1.6rem + 1.1vw, 2.5rem); }
 .portrait { display: block; width: min(8.5rem, 100%); height: auto; margin-bottom: 1rem; }
-.profile-bio { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(1.5rem, 4vw, 3rem); }
+.profile-content { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(1.5rem, 3vw, 3rem); }
+
+@media (min-width: 48rem) and (min-height: 40rem) {
+  .profile-identity { position: sticky; top: 1.5rem; }
+}
 .specialty { font-size: 1.0625rem; font-weight: 600; }
 .profile-roles { color: var(--muted); margin-top: .5rem; }
 .profile-links { display: flex; align-items: flex-start; flex-direction: column; gap: .75rem; margin-top: 1rem; }
@@ -71,7 +75,7 @@ h3, .role { font-size: 1rem; font-weight: 650; }
   .shell { width: calc(100% - 2rem); }
   .header-inner { align-items: flex-start; flex-direction: column; }
   .profile { grid-template-columns: 1fr; gap: 1rem; }
-  .profile-bio { border-inline-start: 0; border-top: 1px solid var(--line); padding: 1.25rem 0 0; }
+  .profile-content { border-inline-start: 0; border-top: 1px solid var(--line); padding: 1.25rem 0 0; }
   .entry, .summary-list li { grid-template-columns: 1fr; }
 }
 
