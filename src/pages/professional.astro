@@ -15,7 +15,7 @@ import { linkedin, sitePath } from '../site';
           <h2><a class="plain-link" href={url}>{organization}</a></h2>
           {formerName && <p class="former-name">Formerly {formerName}</p>}
           <p class="role">{role}</p>
-          {teamPlacement && <p>{teamPlacement}</p>}
+          {teamPlacement && <p class="team-placement">{teamPlacement}</p>}
           <p>{description}</p>
           <ul class="practice-areas" aria-label={`Practice areas at ${organization}`}>
             {areas.map((area) => <li>{area}</li>)}

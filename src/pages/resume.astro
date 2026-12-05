@@ -18,7 +18,7 @@ import { contactEmail, sitePath } from '../site';
         <li>
           <h3><a class="plain-link" href={url}>{organization}</a>{formerName && <span class="former-name"> · Formerly {formerName}</span>}</h3>
           <p>{role} · {period}</p>
-          {teamPlacement && <p>{teamPlacement}</p>}
+          {teamPlacement && <p class="team-placement">{teamPlacement}</p>}
         </li>
       ))}
     </ul>

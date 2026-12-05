@@ -84,6 +84,7 @@ h3, .role { font-size: 1.0625rem; font-weight: 600; }
 .entry p:not(.role), .records p:not(.role) { color: var(--muted); }
 .period { font-size: .9rem; font-variant-numeric: tabular-nums; }
 .former-name { font-size: .9rem; font-weight: 400; }
+p.team-placement { margin-block-start: .1rem; color: var(--muted); font-size: .875rem; font-style: italic; line-height: 1.45; }
 .project-photo { display: block; max-width: 100%; height: auto; margin-top: 1rem; }
 .section { margin-top: 2rem; padding-top: 1.2rem; }
 .records li + li { margin-top: .95rem; }
