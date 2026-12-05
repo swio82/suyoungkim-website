@@ -1,0 +1,47 @@
+---
+import LinkIcon from '../components/LinkIcon.astro';
+import { linkedin, pages, sitePath, type PageName } from '../site';
+import '../styles/site.css';
+
+interface Props {
+  page: PageName;
+}
+
+const { page } = Astro.props;
+const current = pages.find(({ name }) => name === page)!;
+const title = page === 'Home' ? 'Suyoung Kim | Strategy, Technology & Decision Science' : `${page} | Suyoung Kim`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={current.description} />
+    <link rel="icon" type="image/svg+xml" href={sitePath('favicon.svg')} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href={sitePath()}>Suyoung Kim</a>
+        <nav aria-label="Main navigation">
+          <ul>
+            {pages.map(({ name, path }) => (
+              <li><a href={sitePath(path)} aria-current={page === name ? 'page' : undefined}>{name}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main class="shell" id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <span>Suyoung Kim</span>
+        <a class="icon-link" href={linkedin}><LinkIcon name="linkedin" />LinkedIn</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+export const linkedin = 'https://www.linkedin.com/in/suyoungkim82/';
+
+export const pages = [
+  { name: 'Home', path: '', description: 'Strategy, technology and decision science.' },
+  { name: 'Professional', path: 'professional/', description: 'Experience in technology planning, mobility, consulting and engineering.' },
+  { name: 'Research', path: 'research/', description: 'Operations research, semiconductor planning and technology management.' },
+  { name: 'Presentations', path: 'presentations/', description: 'Selected conference and invited presentations.' },
+  { name: 'Resume', path: 'resume/', description: 'Career and education at a glance.' },
+] as const;
+
+export type PageName = (typeof pages)[number]['name'];
+
+export function sitePath(path = '') {
+  return `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path}`;
+}

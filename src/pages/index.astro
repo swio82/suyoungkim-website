@@ -1,0 +1,72 @@
+---
+import LinkIcon from '../components/LinkIcon.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { career, education, portrait, research, resumePdf } from '../data/profile';
+import { presentations } from '../data/presentations';
+import { linkedin, sitePath } from '../site';
+---
+<SiteLayout page="Home">
+  <div class="profile">
+    <header class="profile-identity">
+      {portrait && <img class="portrait" src={sitePath(portrait.path)} alt={portrait.alt} width={portrait.width} height={portrait.height} />}
+      <h1>Suyoung Kim</h1>
+      <p class="specialty">Strategy, Technology &amp; Decision Science</p>
+      <div class="profile-roles">
+        <p>Samsung Electronics<br />Foundry Business, Device Solutions (DS) Division</p>
+        <p>Korea University · Doctoral Researcher</p>
+      </div>
+      <div class="profile-links">
+        <a class="download icon-link" href={sitePath(resumePdf)} download><LinkIcon name="resume" />Resume (PDF)</a>
+        <a class="icon-link" href={linkedin}><LinkIcon name="linkedin" />LinkedIn</a>
+      </div>
+    </header>
+    <section class="profile-bio">
+      <h2>About Me</h2>
+      <p>I lead the Application and Technology Planning Part within the Foundry Business of Samsung Electronics’ Device Solutions (DS) Division. My experience spans technology strategy and business development, with a focus on evaluating new markets and identifying opportunities for growth.</p>
+      <p>At Korea University’s <a href={research.labUrl}>Smart Operations Laboratory</a>, I study how semiconductor foundries can allocate production capacity and choose which products to make. I use operations research to understand how market opportunities and manufacturing constraints shape those decisions.</p>
+    </section>
+  </div>
+  <section class="home-section">
+    <h2>Professional Experience</h2>
+    <ul class="summary-list">
+      {career.map(({ organization, formerName, role, period }) => (
+        <li>
+          <span class="period">{period}</span>
+          <div><strong>{organization}</strong>{formerName && <span class="former-name"> · Formerly {formerName}</span>}<p>{role}</p></div>
+        </li>
+      ))}
+    </ul>
+    <a href={sitePath('professional/')}>View professional experience</a>
+  </section>
+  <section class="home-section">
+    <h2>Education</h2>
+    <ul class="summary-list">
+      {education.map(({ institution, program, period }) => (
+        <li>
+          <span class="period">{period}</span>
+          <div><strong>{institution}</strong><p>{program}</p></div>
+        </li>
+      ))}
+    </ul>
+    <a href={sitePath('research/#education')}>Academic background</a>
+  </section>
+  <section class="home-section">
+    <h2>Research Interests</h2>
+    <ul class="topics">
+      {research.interests.map((interest) => <li>{interest}</li>)}
+    </ul>
+    <a href={sitePath('research/')}>Explore research</a>
+  </section>
+  <section class="home-section">
+    <h2>Selected Presentations</h2>
+    <ul class="summary-list">
+      {presentations.slice(0, 3).map(({ title, event, date, dateLabel, url }) => (
+        <li>
+          <time class="period" datetime={date}>{dateLabel}</time>
+          <div><strong>{url ? <a href={url}>{title}</a> : title}</strong>{event && <p>{event}</p>}</div>
+        </li>
+      ))}
+    </ul>
+    <a href={sitePath('presentations/')}>View all presentations</a>
+  </section>
+</SiteLayout>

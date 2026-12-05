@@ -1,0 +1,37 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { education, research } from '../data/profile';
+---
+<SiteLayout page="Research">
+  <h1>Research</h1>
+  <p class="intro">My research applies operations research to strategic planning in semiconductor manufacturing, with a focus on how foundries allocate capacity across application segments with different demand profiles and customer requirements.</p>
+  <section class="section">
+    <h2>Research Focus</h2>
+    <dl class="research-topics">
+      <dt>Operations research</dt>
+      <dd>I use quantitative models to examine how constraints and competing objectives affect business decisions.</dd>
+      <dt>Semiconductor capacity planning</dt>
+      <dd>I study how foundries choose a product mix and distribute manufacturing capacity across application segments. A central question is how differences in customer preferences and demand affect the allocation.</dd>
+      <dt>New business development</dt>
+      <dd>I examine how firms assess emerging technology markets when demand is uncertain and manufacturing capacity is constrained.</dd>
+    </dl>
+  </section>
+  <section class="section">
+    <h2>Doctoral Research</h2>
+    <p>My doctoral work at Korea University connects demand modeling with capacity allocation. I am interested in which customers and application segments a foundry can serve under different capacity assumptions, and how its preferred product mix changes across those scenarios.</p>
+    <p>This work builds on my experience in foundry technology planning and automotive semiconductor market intelligence.</p>
+    <p><a href={research.labUrl}>{research.affiliation}</a> · <a href={research.programUrl}>Management of Technology doctoral program</a></p>
+  </section>
+  <section class="section" id="education">
+    <h2>Education</h2>
+    <ul class="records">
+      {education.map(({ institution, program, period, focus }) => (
+        <li>
+          <h3>{institution}</h3>
+          <p>{program} · {period}</p>
+          <p>{focus}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</SiteLayout>

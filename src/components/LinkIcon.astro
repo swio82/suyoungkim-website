@@ -1,0 +1,16 @@
+---
+interface Props {
+  name: 'linkedin' | 'resume';
+}
+
+const { name } = Astro.props;
+---
+{ name === 'linkedin' ? (
+  <svg class="link-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9h3v10ZM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5.2c0-1.5-.6-2.2-1.6-2.2-1.1 0-1.9.8-1.9 2.2V19h-3V9h2.9v1.3a3.3 3.3 0 0 1 2.9-1.5c2.4 0 3.7 1.5 3.7 4.2V19Z"/>
+  </svg>
+) : (
+  <svg class="link-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9l-6-6Zm0 0v6h6M9 13h6m-6 4h6"/>
+  </svg>
+)}

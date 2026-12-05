@@ -1,0 +1,32 @@
+---
+import LinkIcon from '../components/LinkIcon.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { career } from '../data/profile';
+import { linkedin, sitePath } from '../site';
+---
+<SiteLayout page="Professional">
+  <h1>Professional Experience</h1>
+  <p class="intro">I lead the Application and Technology Planning Part within the Foundry Business of Samsung Electronics’ Device Solutions (DS) Division. My experience spans corporate strategy and business development across semiconductors and mobility, including market assessment and the evaluation of new business opportunities.</p>
+  <div class="entries">
+    {career.map(({ organization, formerName, role, period, description, areas, project }) => (
+      <article class="entry">
+        <p class="period">{period}</p>
+        <div>
+          <h2>{organization}</h2>
+          {formerName && <p class="former-name">Formerly {formerName}</p>}
+          <p class="role">{role}</p>
+          <p>{description}</p>
+          <ul class="practice-areas" aria-label={`Practice areas at ${organization}`}>
+            {areas.map((area) => <li>{area}</li>)}
+          </ul>
+          {project && <div class="inline-project">
+            <h3>{project.title}</h3>
+            <p>{project.location}</p>
+            {project.photo && <img class="project-photo" src={sitePath(project.photo.path)} alt={project.photo.alt} width={project.photo.width} height={project.photo.height} loading="lazy" />}
+          </div>}
+        </div>
+      </article>
+    ))}
+  </div>
+  <p><a class="icon-link" href={linkedin}><LinkIcon name="linkedin" />More on LinkedIn</a></p>
+</SiteLayout>

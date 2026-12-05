@@ -1,0 +1,48 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { presentations } from '../data/presentations';
+const years = [...new Set(presentations.map(({ year }) => year))].sort((a, b) => b - a);
+---
+<SiteLayout page="Presentations">
+  <h1>Presentations &amp; Talks</h1>
+  <p class="intro">Selected conference presentations, invited lectures and working-group discussions on semiconductor capacity planning, supply resilience, future mobility and technology commercialization.</p>
+  <label class="presentation-filter" hidden>
+    Show
+    <select id="presentation-type">
+      <option value="">All presentations</option>
+      {[...new Set(presentations.map(({ type }) => type))].map((type) => <option value={type}>{type}</option>)}
+    </select>
+  </label>
+  {years.map((year) => (
+    <section class="section" data-presentation-year>
+      <h2>{year}</h2>
+      <ul class="records">
+        {presentations.filter((entry) => entry.year === year).map(({ title, event, attribution, url, type, date, dateLabel }) => (
+          <li data-presentation-type={type}>
+            <h3>{title}</h3>
+            <p><time datetime={date}>{dateLabel}</time>{event && ` · ${event}`} · {attribution ?? type}</p>
+            {url && <a href={url} aria-label={`Event details for ${title}`}>Event details</a>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</SiteLayout>
+<script>
+  const filter = document.querySelector<HTMLSelectElement>('#presentation-type');
+  if (filter) {
+    const years = document.querySelectorAll<HTMLElement>('[data-presentation-year]');
+    const applyFilter = () => {
+      for (const year of years) {
+        const entries = [...year.querySelectorAll<HTMLElement>('[data-presentation-type]')];
+        for (const entry of entries) {
+          entry.hidden = Boolean(filter.value) && entry.dataset.presentationType !== filter.value;
+        }
+        year.hidden = entries.every((entry) => entry.hidden);
+      }
+    };
+    filter.addEventListener('change', applyFilter);
+    applyFilter();
+    if (filter.parentElement) filter.parentElement.hidden = false;
+  }
+</script>
