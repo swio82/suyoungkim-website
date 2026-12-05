@@ -1,7 +1,21 @@
+export const institutionLinks = {
+  samsungElectronics: 'https://www.samsung.com/global/ir/',
+  hyundai: 'https://www.hyundai.com/worldwide/en',
+  kearney: 'https://www.kearney.com/',
+  samsungEA: 'https://www.samsungena.com/en',
+  koreaUniversity: 'https://www.korea.edu/en',
+  illinois: 'https://illinois.edu/about/',
+  hanyang: 'https://www.hanyang.ac.kr/web/eng',
+  nus: 'https://www.nus.edu.sg/',
+};
+
 type ProfileImage = { path: string; alt: string; width: number; height: number };
 
 type CareerEntry = {
   organization: string;
+  url: string;
+  remit?: string;
+  organizationNote?: string;
   formerName?: string;
   role: string;
   period: string;
@@ -13,6 +27,7 @@ type CareerEntry = {
 export const career: readonly CareerEntry[] = [
   {
     organization: 'Samsung Electronics',
+    url: institutionLinks.samsungElectronics,
     role: 'Head of the Application and Technology Planning Part',
     period: '2022–Present',
     areas: ['Technology planning', 'Business development', 'Market intelligence'],
@@ -20,13 +35,17 @@ export const career: readonly CareerEntry[] = [
   },
   {
     organization: 'Hyundai Motor Company',
-    role: 'Senior Strategy Manager, Open Innovation Strategy Group',
+    url: institutionLinks.hyundai,
+    role: 'Senior Strategy Manager, Open Innovation Strategy Team',
+    remit: 'Strategy & Technology Division · Hyundai Motor Group remit',
+    organizationNote: 'The Open Innovation Strategy Team has since moved to the Corporate Planning Division.',
     period: '2020–2022',
     areas: ['Open innovation', 'Business development', 'Future mobility'],
-    description: 'Developed future mobility opportunities, including a vehicle foundry concept and applications for purpose-built vehicles. Worked with the investment team on startup meetings and initial reviews of potential opportunities.',
+    description: 'Developed future mobility strategies for Hyundai Motor Group while employed by Hyundai Motor Company. The work included a vehicle foundry concept and applications for purpose-built vehicles. Worked with the investment team on startup meetings and initial reviews of potential opportunities.',
   },
   {
     organization: 'Kearney',
+    url: institutionLinks.kearney,
     formerName: 'A.T. Kearney',
     role: 'Strategy and Operations Consultant',
     period: '2016–2020',
@@ -35,6 +54,7 @@ export const career: readonly CareerEntry[] = [
   },
   {
     organization: 'Samsung E&A',
+    url: institutionLinks.samsungEA,
     formerName: 'Samsung Engineering',
     role: 'Project Control Manager',
     period: '2012–2016',
@@ -46,16 +66,17 @@ export const career: readonly CareerEntry[] = [
 
 type EducationEntry = {
   institution: string;
+  url: string;
   program: string;
   period: string;
   focus: string;
 };
 
 export const education: readonly EducationEntry[] = [
-  { institution: 'Korea University', program: 'Ph.D. candidate in Management of Technology', period: '2024–Present', focus: 'Operations research, semiconductor foundry capacity allocation and new business development.' },
-  { institution: 'University of Illinois Urbana-Champaign', program: 'M.S. in Civil Engineering, Construction Management', period: '2011', focus: 'Construction management, decision and risk analysis, and data modeling. Independent study in virtual design and construction and semantic modeling.' },
-  { institution: 'Hanyang University', program: 'B.S. in Architecture', period: '2010', focus: 'Graduated cum laude and participated in the Space Research Group.' },
-  { institution: 'National University of Singapore', program: 'Exchange Student, Department of Architecture', period: 'Aug–Nov 2004', focus: 'Completed an academic exchange during undergraduate studies at Hanyang University.' },
+  { institution: 'Korea University', url: institutionLinks.koreaUniversity, program: 'Ph.D. candidate in Management of Technology', period: '2024–Present', focus: 'Operations research, semiconductor foundry capacity allocation and new business development.' },
+  { institution: 'University of Illinois Urbana-Champaign', url: institutionLinks.illinois, program: 'M.S. in Civil Engineering, Construction Management', period: '2011', focus: 'Construction management, decision and risk analysis, and data modeling. Independent study in virtual design and construction and semantic modeling.' },
+  { institution: 'Hanyang University', url: institutionLinks.hanyang, program: 'B.S. in Architecture', period: '2010', focus: 'Graduated cum laude and participated in the Space Research Group.' },
+  { institution: 'National University of Singapore', url: institutionLinks.nus, program: 'Exchange Student, Department of Architecture', period: 'Aug–Nov 2004', focus: 'Completed an academic exchange during undergraduate studies at Hanyang University.' },
 ];
 
 export const research = {

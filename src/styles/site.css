@@ -61,8 +61,8 @@ h3, .role { font-size: 1.0625rem; font-weight: 600; }
 .specialty { font-size: 1rem; font-weight: 600; }
 .profile-roles { color: var(--muted); margin-top: .5rem; font-size: .9375rem; line-height: 1.55; }
 .profile-role { color: var(--ink); font-weight: 600; }
-.profile-roles a, .profile-links > a, .resume-links > a, .plain-link { color: var(--nav-highlight); font-weight: 600; text-decoration: none; }
-.profile-roles a:hover, .profile-links > a:hover, .resume-links > a:hover, .plain-link:hover { color: var(--accent); }
+.profile-content a, .profile-roles a, .profile-links > a, .resume-links > a, .plain-link { color: var(--nav-highlight); font-weight: 600; text-decoration: none; }
+.profile-content a:hover, .profile-roles a:hover, .profile-links > a:hover, .resume-links > a:hover, .plain-link:hover { color: var(--accent); }
 .profile-links, .resume-links { display: flex; align-items: flex-start; flex-direction: column; gap: .15rem; font-size: .9375rem; }
 .profile-links { margin-top: 1rem; }
 .profile-links .social-links { margin-block-start: .9rem; }
