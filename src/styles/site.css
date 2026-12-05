@@ -58,10 +58,13 @@ h3, .role { font-size: 1.0625rem; font-weight: 600; }
     scrollbar-width: thin;
   }
 }
-.specialty { font-size: 1.0625rem; font-weight: 600; }
-.profile-roles { color: var(--muted); margin-top: .5rem; }
+.specialty { font-size: 1rem; font-weight: 600; }
+.profile-roles { color: var(--muted); margin-top: .5rem; font-size: .9375rem; line-height: 1.55; }
 .profile-role { color: var(--ink); font-weight: 600; }
-.profile-links { display: flex; align-items: flex-start; flex-direction: column; gap: .75rem; margin-top: 1rem; }
+.profile-roles a, .profile-links > a { color: var(--nav-highlight); font-weight: 600; text-decoration: none; }
+.profile-roles a:hover, .profile-links > a:hover { color: var(--accent); }
+.profile-links { display: flex; align-items: flex-start; flex-direction: column; gap: .15rem; margin-top: 1rem; font-size: .9375rem; }
+.profile-links .social-links { margin-block-start: .9rem; }
 .social-links { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0; padding: 0; list-style: none; }
 .social-links a { display: grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; border: 1px solid var(--line); border-radius: .45rem; background: #f6f8fb; color: var(--accent); }
 .social-links a:hover { border-color: var(--accent); background: #edf2f8; }
