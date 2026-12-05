@@ -72,10 +72,10 @@ export const ventureTraining = {
 };
 
 export const credentials = [
-  'Project Management Professional (PMP)',
-  'LEED AP Building Design and Construction',
-  'Korea Associate Coach (KAC)',
-  'Professional Boxer, Class C (South Korea)',
+  { name: 'Project Management Professional (PMP)', url: 'https://www.pmi.org/certifications/project-management-pmp' },
+  { name: 'LEED AP Building Design and Construction', url: 'https://www.usgbc.org/credentials/leed-ap' },
+  { name: 'Korea Associate Coach (KAC)', url: 'https://www.kcoach.or.kr/index.do' },
+  { name: 'Professional Boxer, Class C (South Korea)', url: 'http://www.kbaboxing.co.kr/status_ranking/12911' },
 ] as const;
 
 export const portrait: ProfileImage = {

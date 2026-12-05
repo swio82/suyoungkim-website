@@ -37,8 +37,8 @@ import { contactEmail, sitePath } from '../site';
   <section class="section">
     <h2>Professional Credentials</h2>
     <ul class="topics">
-      <li><a href={ventureTraining.url}>{ventureTraining.name}</a> · {ventureTraining.provider} · Completed</li>
-      {credentials.map((credential) => <li>{credential}</li>)}
+      <li><a class="plain-link" href={ventureTraining.url}>{ventureTraining.name}</a> · {ventureTraining.provider} · Completed</li>
+      {credentials.map(({ name, url }) => <li><a class="plain-link" href={url}>{name}</a></li>)}
     </ul>
   </section>
 </SiteLayout>
