@@ -1,6 +1,5 @@
 ---
-import LinkIcon from '../components/LinkIcon.astro';
-import { linkedin, pages, sitePath, type PageName } from '../site';
+import { pages, sitePath, type PageName } from '../site';
 import '../styles/site.css';
 
 interface Props {
@@ -38,10 +37,7 @@ const title = page === 'Home' ? 'Suyoung Kim | Strategy, Technology & Decision S
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="shell footer-inner">
-        <span>Suyoung Kim</span>
-        <a class="icon-link" href={linkedin}><LinkIcon name="linkedin" />LinkedIn</a>
-      </div>
+      <p class="shell">© {new Date().getFullYear()} Suyoung Kim</p>
     </footer>
   </body>
 </html>

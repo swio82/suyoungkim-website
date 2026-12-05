@@ -10,6 +10,7 @@
   font: 100%/1.65 Inter, system-ui, sans-serif;
   background: var(--paper);
   color: var(--ink);
+  scroll-padding-top: 5.5rem;
 }
 
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
@@ -19,9 +20,9 @@ a:hover { color: var(--ink); }
 p, h1, h2, h3 { margin: 0; }
 p + p { margin-top: .55rem; }
 .shell { width: min(calc(100% - 3rem), 65rem); margin-inline: auto; }
-.site-header { border-bottom: 1px solid var(--line); }
-.site-footer { border-top: 1px solid var(--line); color: var(--muted); }
-.header-inner, .footer-inner { display: flex; gap: .75rem 2rem; justify-content: space-between; align-items: center; padding-block: 1.15rem; flex-wrap: wrap; }
+.site-header { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); }
+.site-footer { background: #f4f6f8; color: var(--muted); padding-block: 1.25rem; text-align: center; font-size: .9rem; }
+.header-inner { display: flex; gap: .75rem 2rem; justify-content: space-between; align-items: center; padding-block: 1.15rem; flex-wrap: wrap; }
 .wordmark { color: var(--ink); font-size: 1rem; font-weight: 700; text-decoration: none; }
 nav ul, .records, .summary-list { margin: 0; padding: 0; list-style: none; }
 nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.15rem; }
@@ -41,7 +42,7 @@ h3, .role { font-size: 1rem; font-weight: 650; }
 .profile-content { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(1.5rem, 3vw, 3rem); }
 
 @media (min-width: 48rem) and (min-height: 40rem) {
-  .profile-identity { position: sticky; top: 1.5rem; }
+  .profile-identity { position: sticky; top: 5.5rem; }
 }
 .specialty { font-size: 1.0625rem; font-weight: 600; }
 .profile-roles { color: var(--muted); margin-top: .5rem; }
@@ -68,10 +69,11 @@ h3, .role { font-size: 1rem; font-weight: 650; }
 .section { margin-top: 2rem; padding-top: 1.2rem; }
 .records li + li { margin-top: .95rem; }
 .topics { margin: 0; padding-inline-start: 1.25rem; }
-.skip-link { position: absolute; top: .5rem; left: .5rem; padding: .6rem; background: var(--paper); z-index: 1; }
+.skip-link { position: fixed; top: .5rem; left: .5rem; padding: .6rem; background: var(--paper); z-index: 3; }
 .skip-link:not(:focus) { clip-path: inset(50%); }
 
 @media (max-width: 42rem) {
+  :root { scroll-padding-top: 9rem; }
   .shell { width: calc(100% - 2rem); }
   .header-inner { align-items: flex-start; flex-direction: column; }
   .profile { grid-template-columns: 1fr; gap: 1rem; }
