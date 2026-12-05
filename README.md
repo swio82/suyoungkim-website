@@ -1,18 +1,19 @@
 # Suyoung Kim website
 
-Five English pages built with Astro and exported as static HTML.
+Six English pages built with Astro and exported as static HTML.
 
 ## Develop and verify
 
 1. Use the Node.js version required by `package.json`. Run `npm ci` when dependencies are missing or the lockfile has changed.
 2. Run `npm run astro -- dev --background`. Manage the server with `npm run astro -- dev status`, `npm run astro -- dev logs` and `npm run astro -- dev stop`.
-3. Run `npm run build`. Check `dist/index.html` and the four section directories for their `index.html` files. Preview at desktop and mobile widths. Confirm the active navigation link, local links and resume download.
+3. Run `npm run build`. Check `dist/index.html` and the five section directories for their `index.html` files. Preview at desktop and mobile widths. Confirm the active navigation link, local links and resume download.
 4. GitHub Actions publishes the root build for `https://suyoungkim.co.kr/`. Verify that local links and asset paths start at `/`, and that canonical URLs, Open Graph URLs and the sitemap use the custom domain.
 5. Inspect `dist/` for unintended assets and personal data before publishing. Files under `public/` are copied directly into the build.
 
 ## Update public content
 
 - Edit `src/data/profile.ts` for career, education and research. Keep the shared layout in `src/layouts/SiteLayout.astro` and base-aware links in `src/site.ts`.
+- Add approved artwork to `public/images/drawings/` and register its path and descriptive alt text in `src/data/drawings.ts`. The gallery is updated through the repository.
 - Add a presentation from the owner-approved workbook to `src/data/presentations.ts` with its title, event, date, year, type and an optional official URL. Keep entries within each year in reverse chronological order. Use `research: true` to also show a related item on Research. Record the source in `content-review.md`.
 - Replace `public/suyoung-kim-resume.pdf` with a separate one-page public export. Review the rendered page, extracted text, link targets and metadata before building. Keep the raw resume files outside `public/`.
 - After approval, copy only the original Norte II photo to `public/images/`. Set `project.photo` on the Samsung E&A record with the relative path, descriptive alt text and native dimensions. Record the approval and inspect the result at both widths.
