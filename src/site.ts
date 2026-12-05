@@ -1,4 +1,6 @@
 export const linkedin = 'https://www.linkedin.com/in/suyoungkim82/';
+export const contactEmail = 'suyoungkim82@gmail.com';
+export const lastUpdatedYear = 2026;
 
 export const pages = [
   { name: 'Home', path: '', description: 'Strategy, technology and decision science.' },

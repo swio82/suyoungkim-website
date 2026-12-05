@@ -1,5 +1,5 @@
 ---
-import { pages, sitePath, type PageName } from '../site';
+import { lastUpdatedYear, pages, sitePath, type PageName } from '../site';
 import '../styles/site.css';
 
 interface Props {
@@ -40,7 +40,7 @@ const title = page === 'Home' ? 'Suyoung Kim | Strategy, Technology & Decision S
       <slot />
     </main>
     <footer class="site-footer">
-      <p class="shell">© {new Date().getFullYear()} Suyoung Kim</p>
+      <p class="shell">© {new Date().getFullYear()} Suyoung Kim (Last update: {lastUpdatedYear})</p>
     </footer>
   </body>
 </html>

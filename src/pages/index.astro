@@ -3,7 +3,7 @@ import LinkIcon from '../components/LinkIcon.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { career, education, portrait, research, resumePdf } from '../data/profile';
 import { presentations } from '../data/presentations';
-import { linkedin, sitePath } from '../site';
+import { contactEmail, linkedin, sitePath } from '../site';
 ---
 <SiteLayout page="Home">
   <div class="profile">
@@ -22,7 +22,7 @@ import { linkedin, sitePath } from '../site';
       </div>
       <div class="profile-links">
         <a class="icon-link" href={sitePath(resumePdf)} download><LinkIcon name="resume" />Resume (PDF)</a>
-        <a href="mailto:suyoungkim82@gmail.com">suyoungkim82@gmail.com</a>
+        <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
         <ul class="social-links" aria-label="Social profiles">
           <li><a href="https://www.facebook.com/swioda" aria-label="Facebook" title="Facebook"><LinkIcon name="facebook" /></a></li>
           <li><a href="https://blog.naver.com/swio" aria-label="Naver Blog" title="Naver Blog"><LinkIcon name="blog" /></a></li>
