@@ -21,8 +21,6 @@ jobs:
       - uses: withastro/action@v6
         with:
           node-version: 24
-        env:
-          ASTRO_BASE: /${{ github.event.repository.name }}
   deploy:
     runs-on: ubuntu-latest
     needs: build
