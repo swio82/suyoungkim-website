@@ -61,14 +61,14 @@ export const education: readonly EducationEntry[] = [
 export const research = {
   interests: ['Operations research', 'Semiconductor capacity planning', 'New business development'],
   affiliation: 'Smart Operations Laboratory, Korea University',
-  labUrl: 'https://solab.korea.ac.kr/solabnews',
+  labUrl: 'https://solab.korea.ac.kr/',
   programUrl: 'https://mot.korea.ac.kr/sub3_1_a.php',
 };
 
 export const ventureTraining = {
   name: 'Venture Investment Professional Training (V-Up)',
   provider: 'Korea Venture Capital Institute (KVCI)',
-  url: 'https://2000.edu.kvca.or.kr/Program/curriculum/course-guide.html?a_cd=2&a_gb=course&a_item=0&sm=2_2',
+  url: 'https://edu.kvca.or.kr/enrolment/courseInformation',
 };
 
 export const credentials = [
