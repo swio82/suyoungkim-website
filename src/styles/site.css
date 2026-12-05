@@ -41,7 +41,11 @@ h3, .role { font-size: 1rem; font-weight: 650; }
 .profile-bio { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(1.5rem, 4vw, 3rem); }
 .specialty { font-size: 1.0625rem; font-weight: 600; }
 .profile-roles { color: var(--muted); margin-top: .5rem; }
-.profile-links { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1.25rem; margin-top: 1rem; }
+.profile-links { display: flex; align-items: flex-start; flex-direction: column; gap: .75rem; margin-top: 1rem; }
+.social-links { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+.social-links a { display: grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; border: 1px solid var(--line); border-radius: .45rem; background: #f6f8fb; color: var(--accent); }
+.social-links a:hover { border-color: var(--accent); background: #edf2f8; }
+.social-links .link-icon { inline-size: 1.2rem; block-size: 1.2rem; }
 .home-section { border-top: 1px solid var(--line); margin-top: 2.25rem; padding-top: 1.35rem; }
 .home-section > p { max-width: 77ch; }
 .home-section > a { display: inline-block; margin-top: .65rem; }
@@ -60,7 +64,6 @@ h3, .role { font-size: 1rem; font-weight: 650; }
 .section { margin-top: 2rem; padding-top: 1.2rem; }
 .records li + li { margin-top: .95rem; }
 .topics { margin: 0; padding-inline-start: 1.25rem; }
-.download { display: inline-block; padding: .42rem .85rem; border: 1px solid var(--accent); border-radius: .2rem; }
 .skip-link { position: absolute; top: .5rem; left: .5rem; padding: .6rem; background: var(--paper); z-index: 1; }
 .skip-link:not(:focus) { clip-path: inset(50%); }
 

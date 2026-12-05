@@ -16,8 +16,12 @@ import { linkedin, sitePath } from '../site';
         <p>Korea University · Doctoral Researcher</p>
       </div>
       <div class="profile-links">
-        <a class="download icon-link" href={sitePath(resumePdf)} download><LinkIcon name="resume" />Resume (PDF)</a>
-        <a class="icon-link" href={linkedin}><LinkIcon name="linkedin" />LinkedIn</a>
+        <a class="icon-link" href={sitePath(resumePdf)} download><LinkIcon name="resume" />Resume (PDF)</a>
+        <ul class="social-links" aria-label="Social profiles">
+          <li><a href="https://www.facebook.com/swioda" aria-label="Facebook" title="Facebook"><LinkIcon name="facebook" /></a></li>
+          <li><a href="https://blog.naver.com/swio" aria-label="Naver Blog" title="Naver Blog"><LinkIcon name="blog" /></a></li>
+          <li><a href={linkedin} aria-label="LinkedIn" title="LinkedIn"><LinkIcon name="linkedin" /></a></li>
+        </ul>
       </div>
     </header>
     <section class="profile-bio">
