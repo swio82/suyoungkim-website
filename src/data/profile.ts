@@ -1,9 +1,9 @@
 export const institutionLinks = {
-  samsungElectronics: 'https://www.samsung.com/global/ir/',
+  samsungElectronics: 'https://semiconductor.samsung.com/',
   hyundai: 'https://www.hyundai.com/worldwide/en',
   kearney: 'https://www.kearney.com/',
   samsungEA: 'https://www.samsungena.com/en',
-  koreaUniversity: 'https://www.korea.edu/en',
+  koreaUniversity: 'https://www.korea.edu/sites/en/index.do',
   illinois: 'https://illinois.edu/about/',
   hanyang: 'https://www.hanyang.ac.kr/web/eng',
   nus: 'https://www.nus.edu.sg/',
@@ -81,7 +81,7 @@ export const research = {
   interests: ['Operations research', 'Semiconductor capacity planning', 'New business development'],
   affiliation: 'Smart Operations Laboratory, Korea University',
   labUrl: 'https://solab.korea.ac.kr/',
-  programUrl: 'https://mot.korea.ac.kr/sub3_1_a.php',
+  programUrl: 'https://mot.korea.ac.kr/',
 };
 
 export const ventureTraining = {
