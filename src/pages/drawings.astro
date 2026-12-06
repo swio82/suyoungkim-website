@@ -4,28 +4,34 @@ import { drawingInstagram, drawings } from '../data/drawings';
 import { sitePath } from '../site';
 ---
 <SiteLayout page="Drawings">
-  <div class="gallery-heading">
-    <h1>Drawings</h1>
-    <a target="_blank" rel="noopener" class="plain-link" href={drawingInstagram}>@sdanieldrawing</a>
+  <div class="profile drawings-layout">
+    <section class="profile-identity" aria-labelledby="drawings-title">
+      <h1 id="drawings-title">Drawings</h1>
+      <p class="intro">Pen drawings, urban sketches, and portraits.</p>
+      <img class="featured-drawing" src={sitePath('images/drawings/featured-street-sketch.png')} width="1246" height="1244" alt="Sketch of an adult and child walking hand in hand down a narrow street" />
+      <a target="_blank" rel="noopener" class="plain-link" href={drawingInstagram}>@sdanieldrawing</a>
+    </section>
+    <ul class="profile-content drawing-grid" aria-label="Drawing gallery">
+      {drawings.map(({ image, alt, postUrl }, index) => (
+        <li>
+          <a target="_blank" rel="noopener" href={postUrl ?? sitePath(image)} aria-label={`${postUrl ? 'View on Instagram' : 'View larger image'}: ${alt}`}>
+            <img src={sitePath(image)} alt={alt} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
-  <p class="intro">Pen drawings, urban sketches, and portraits.</p>
-  <ul class="drawing-grid" aria-label="Selected drawings">
-    {drawings.map(({ image, alt, postUrl }) => (
-      <li>
-        <a target="_blank" rel="noopener" href={postUrl ?? sitePath(image)} aria-label={`${postUrl ? 'View on Instagram' : 'View larger image'}: ${alt}`}>
-          <img src={sitePath(image)} alt={alt} decoding="async" />
-        </a>
-      </li>
-    ))}
-  </ul>
 </SiteLayout>
 
 <style>
-  .gallery-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; flex-wrap: wrap; }
-  .drawing-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; list-style: none; margin: 1.25rem 0 0; padding: 0; }
+  .featured-drawing { display: block; width: 100%; height: auto; margin-block: .85rem; }
+  .drawing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; list-style: none; margin: 0; padding-inline-end: 0; }
   .drawing-grid a { display: block; }
   .drawing-grid img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
-  @media (max-width: 42rem) {
+  @media (max-width: 47.99rem) {
+    .drawings-layout { grid-template-columns: 1fr; }
+    .featured-drawing { max-width: 24rem; }
+    .drawing-grid { border-inline-start: 0; border-block-start: 1px solid var(--line); padding: 1.25rem 0 0; }
     .drawing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
   }
 </style>

@@ -24,7 +24,7 @@ Six English pages built with Astro and exported as static HTML.
 2. In the GitHub repository, add the token as the Actions secret `INSTAGRAM_ACCESS_TOKEN`. Renew it in GitHub before it expires.
 3. Set the repository default branch to `main` so GitHub runs the schedule from the deployment branch. In Actions, run **Deploy to GitHub Pages** on `main` to verify the first sync. Subsequent scheduled runs check Instagram every six hours.
 
-Each configured build fetches up to 12 recent photo posts or carousels with a photo and links them to the original posts. The build copies only image files and public post links into the site. Builds without a token use the selected artworks. A sync failure with a configured token stops deployment, preserving the last successful site.
+Each configured build follows the Instagram API's pagination and links photo posts and carousels with a photo to the original posts. The build copies only image files and public post links into the site. Builds without a token use the selected artworks. A sync failure with a configured token stops deployment, preserving the last successful site.
 
 ## Design
 
