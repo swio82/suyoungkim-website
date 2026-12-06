@@ -10,7 +10,7 @@ import { contactEmail, linkedin, sitePath } from '../site';
   <div class="profile">
     <header class="profile-identity">
       {portrait && <img class="portrait" src={sitePath(portrait.path)} alt={portrait.alt} width={portrait.width} height={portrait.height} />}
-      <h1>Suyoung Kim</h1>
+      <h1 class="profile-name">Suyoung Kim</h1>
       <p class="specialty">Strategy, Technology &amp; Decision Science</p>
       <div class="profile-roles">
         <p>
@@ -25,10 +25,10 @@ import { contactEmail, linkedin, sitePath } from '../site';
         <a class="icon-link" href={sitePath(resumePdf)} target="_blank" rel="noopener" download><LinkIcon name="resume" />Resume (PDF)</a>
         <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
         <ul class="social-links" aria-label="Social profiles">
-          <li><a target="_blank" rel="noopener" href="https://www.facebook.com/swioda" aria-label="Facebook" title="Facebook"><LinkIcon name="facebook" /></a></li>
-          <li><a target="_blank" rel="noopener" href="https://blog.naver.com/swio" aria-label="Naver Blog" title="Naver Blog"><LinkIcon name="blog" /></a></li>
           <li><a target="_blank" rel="noopener" href={linkedin} aria-label="LinkedIn" title="LinkedIn"><LinkIcon name="linkedin" /></a></li>
           <li><a target="_blank" rel="noopener" href={drawingInstagram} aria-label="Drawings on Instagram" title="Drawings on Instagram"><LinkIcon name="instagram" /></a></li>
+          <li><a target="_blank" rel="noopener" href="https://www.facebook.com/swioda" aria-label="Facebook" title="Facebook"><LinkIcon name="facebook" /></a></li>
+          <li><a target="_blank" rel="noopener" href="https://blog.naver.com/swio" aria-label="Naver Blog" title="Naver Blog"><LinkIcon name="blog" /></a></li>
         </ul>
       </div>
     </header>
