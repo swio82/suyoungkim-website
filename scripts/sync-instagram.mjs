@@ -1,7 +1,8 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const account = 'sdanieldrawing';
-const api = 'https://graph.instagram.com/v27.0/';
+const accountId = '1784140822796684';
+const api = 'https://graph.facebook.com/v27.0/';
 const imageDirectory = 'images/drawings/instagram';
 const token = process.env.INSTAGRAM_ACCESS_TOKEN;
 
@@ -18,18 +19,24 @@ async function graph(path, fields, options = {}) {
   } catch {
     throw new Error('Instagram API connection failed.');
   }
-  if (!response.ok) throw new Error(`Instagram API returned HTTP ${response.status}.`);
+  if (!response.ok) {
+    const error = await response.json().catch(() => null);
+    const code = error?.error?.code;
+    const subcode = error?.error?.error_subcode;
+    const details = [code, subcode].filter(Number.isInteger).join('/');
+    throw new Error(`Instagram API returned HTTP ${response.status}${details ? ` (Meta ${details})` : ''}.`);
+  }
   return response.json();
 }
 
 async function sync() {
   if (!token) throw new Error('INSTAGRAM_ACCESS_TOKEN is required.');
-  const profile = await graph('me', 'username');
+  const profile = await graph(accountId, 'username');
   if (profile.username?.toLowerCase() !== account) {
     throw new Error(`The token must belong to @${account}.`);
   }
   const { data } = await graph(
-    'me/media',
+    `${accountId}/media`,
     'id,media_type,media_url,permalink,children{media_type,media_url}',
     { limit: '50' },
   );

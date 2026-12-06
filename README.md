@@ -20,7 +20,7 @@ Six English pages built with Astro and exported as static HTML.
 
 ## Instagram gallery sync
 
-1. Connect the professional Instagram account `@sdanieldrawing` to a Meta app through Instagram API with Instagram Login. Generate a long-lived access token with the read permission `instagram_business_basic`.
+1. Connect the professional Instagram account `@sdanieldrawing` to the Meta app using Unified Login. Generate a system user access token for the Instagram account with the `instagram_basic` permission. The sync reads the account's profile and media through Facebook Graph API.
 2. In the GitHub repository, add the token as the Actions secret `INSTAGRAM_ACCESS_TOKEN`. Renew it in GitHub before it expires.
 3. Set the repository default branch to `main` so GitHub runs the schedule from the deployment branch. In Actions, run **Deploy to GitHub Pages** on `main` to verify the first sync. Subsequent scheduled runs check Instagram every six hours.
 
