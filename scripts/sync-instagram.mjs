@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const account = 'sdanieldrawing';
-const accountId = '1784140822796684';
+const accountId = '17841408227796684';
 const api = 'https://graph.facebook.com/v27.0/';
 const imageDirectory = 'images/drawings/instagram';
 const token = process.env.INSTAGRAM_ACCESS_TOKEN;
