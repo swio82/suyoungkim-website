@@ -1,5 +1,6 @@
 ---
 import LinkIcon from '../components/LinkIcon.astro';
+import { drawingInstagram } from '../data/drawings';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { career, education, institutionLinks, portrait, research, resumePdf } from '../data/profile';
 import { presentations } from '../data/presentations';
@@ -27,6 +28,7 @@ import { contactEmail, linkedin, sitePath } from '../site';
           <li><a target="_blank" rel="noopener" href="https://www.facebook.com/swioda" aria-label="Facebook" title="Facebook"><LinkIcon name="facebook" /></a></li>
           <li><a target="_blank" rel="noopener" href="https://blog.naver.com/swio" aria-label="Naver Blog" title="Naver Blog"><LinkIcon name="blog" /></a></li>
           <li><a target="_blank" rel="noopener" href={linkedin} aria-label="LinkedIn" title="LinkedIn"><LinkIcon name="linkedin" /></a></li>
+          <li><a target="_blank" rel="noopener" href={drawingInstagram} aria-label="Drawings on Instagram" title="Drawings on Instagram"><LinkIcon name="instagram" /></a></li>
         </ul>
       </div>
     </header>
