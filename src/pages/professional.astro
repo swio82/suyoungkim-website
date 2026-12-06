@@ -12,7 +12,7 @@ import { linkedin, sitePath } from '../site';
       <article class="entry">
         <p class="period">{period}</p>
         <div>
-          <h2><a class="plain-link" href={url}>{organization}</a></h2>
+          <h2><a target="_blank" rel="noopener" class="plain-link" href={url}>{organization}</a></h2>
           {formerName && <p class="former-name">Formerly {formerName}</p>}
           <p class="role">{role}</p>
           {teamPlacement && <p class="team-placement">{teamPlacement}</p>}
@@ -29,5 +29,5 @@ import { linkedin, sitePath } from '../site';
       </article>
     ))}
   </div>
-  <p><a class="icon-link plain-link" href={linkedin}><LinkIcon name="linkedin" />More on LinkedIn</a></p>
+  <p><a target="_blank" rel="noopener" class="icon-link plain-link" href={linkedin}><LinkIcon name="linkedin" />More on LinkedIn</a></p>
 </SiteLayout>

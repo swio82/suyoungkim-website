@@ -6,13 +6,13 @@ import { sitePath } from '../site';
 <SiteLayout page="Drawings">
   <div class="gallery-heading">
     <h1>Drawings</h1>
-    <a class="plain-link" href={drawingInstagram}>@sdanieldrawing</a>
+    <a target="_blank" rel="noopener" class="plain-link" href={drawingInstagram}>@sdanieldrawing</a>
   </div>
   <p class="intro">Pen drawings, urban sketches, and portraits.</p>
   <ul class="drawing-grid" aria-label="Selected drawings">
     {drawings.map(({ image, alt, postUrl }) => (
       <li>
-        <a href={postUrl ?? sitePath(image)} aria-label={`${postUrl ? 'View on Instagram' : 'View larger image'}: ${alt}`}>
+        <a target="_blank" rel="noopener" href={postUrl ?? sitePath(image)} aria-label={`${postUrl ? 'View on Instagram' : 'View larger image'}: ${alt}`}>
           <img src={sitePath(image)} alt={alt} decoding="async" />
         </a>
       </li>

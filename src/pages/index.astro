@@ -14,27 +14,27 @@ import { contactEmail, linkedin, sitePath } from '../site';
       <div class="profile-roles">
         <p>
           <strong class="profile-role">Head of App &amp; Tech Planning Part</strong><br />
-          <a href={institutionLinks.samsungElectronics}>Samsung Electronics</a><br />
-          <a href="https://semiconductor.samsung.com/kr/foundry/">Foundry Business</a>{', '}
-          <a href="https://semiconductor.samsung.com/kr/">Device Solutions (DS) Division</a>
+          <a target="_blank" rel="noopener" href={institutionLinks.samsungElectronics}>Samsung Electronics</a><br />
+          <a target="_blank" rel="noopener" href="https://semiconductor.samsung.com/kr/foundry/">Foundry Business</a>{', '}
+          <a target="_blank" rel="noopener" href="https://semiconductor.samsung.com/kr/">Device Solutions (DS) Division</a>
         </p>
-        <p><a href={institutionLinks.koreaUniversity}>Korea University</a> · Doctoral Researcher</p>
+        <p><a target="_blank" rel="noopener" href={institutionLinks.koreaUniversity}>Korea University</a> · Doctoral Researcher</p>
       </div>
       <div class="profile-links">
-        <a class="icon-link" href={sitePath(resumePdf)} download><LinkIcon name="resume" />Resume (PDF)</a>
+        <a class="icon-link" href={sitePath(resumePdf)} target="_blank" rel="noopener" download><LinkIcon name="resume" />Resume (PDF)</a>
         <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
         <ul class="social-links" aria-label="Social profiles">
-          <li><a href="https://www.facebook.com/swioda" aria-label="Facebook" title="Facebook"><LinkIcon name="facebook" /></a></li>
-          <li><a href="https://blog.naver.com/swio" aria-label="Naver Blog" title="Naver Blog"><LinkIcon name="blog" /></a></li>
-          <li><a href={linkedin} aria-label="LinkedIn" title="LinkedIn"><LinkIcon name="linkedin" /></a></li>
+          <li><a target="_blank" rel="noopener" href="https://www.facebook.com/swioda" aria-label="Facebook" title="Facebook"><LinkIcon name="facebook" /></a></li>
+          <li><a target="_blank" rel="noopener" href="https://blog.naver.com/swio" aria-label="Naver Blog" title="Naver Blog"><LinkIcon name="blog" /></a></li>
+          <li><a target="_blank" rel="noopener" href={linkedin} aria-label="LinkedIn" title="LinkedIn"><LinkIcon name="linkedin" /></a></li>
         </ul>
       </div>
     </header>
     <div class="profile-content">
       <div class="profile-bio">
-        <p>Suyoung Kim leads the Application and Technology Planning Part within the Foundry Business of <a href={institutionLinks.samsungElectronics}>Samsung Electronics</a>’ Device Solutions (DS) Division. His work spans technology planning, market assessment and business development in the semiconductor industry.</p>
-        <p>Before joining Samsung Electronics, he developed future mobility strategies for Hyundai Motor Group at <a href={institutionLinks.hyundai}>Hyundai Motor Company</a>, advised clients on strategy and operations at <a href={institutionLinks.kearney}>Kearney</a>, and managed project controls for a power infrastructure project in Mexico at Samsung Engineering, now <a href={institutionLinks.samsungEA}>Samsung E&amp;A</a>.</p>
-        <p>He is a doctoral researcher in Management of Technology at <a href={institutionLinks.koreaUniversity}>Korea University</a>’s <a href={research.labUrl}>Smart Operations Laboratory</a>. His research uses operations research to examine how semiconductor foundries allocate capacity and choose their product mix as demand and manufacturing constraints change.</p>
+        <p>Suyoung Kim leads the Application and Technology Planning Part within the Foundry Business of <a target="_blank" rel="noopener" href={institutionLinks.samsungElectronics}>Samsung Electronics</a>’ Device Solutions (DS) Division. His work spans technology planning, market assessment and business development in the semiconductor industry.</p>
+        <p>Before joining Samsung Electronics, he developed future mobility strategies for Hyundai Motor Group at <a target="_blank" rel="noopener" href={institutionLinks.hyundai}>Hyundai Motor Company</a>, advised clients on strategy and operations at <a target="_blank" rel="noopener" href={institutionLinks.kearney}>Kearney</a>, and managed project controls for a power infrastructure project in Mexico at Samsung Engineering, now <a target="_blank" rel="noopener" href={institutionLinks.samsungEA}>Samsung E&amp;A</a>.</p>
+        <p>He is a doctoral researcher in Management of Technology at <a target="_blank" rel="noopener" href={institutionLinks.koreaUniversity}>Korea University</a>’s <a target="_blank" rel="noopener" href={research.labUrl}>Smart Operations Laboratory</a>. His research uses operations research to examine how semiconductor foundries allocate capacity and choose their product mix as demand and manufacturing constraints change.</p>
       </div>
       <section class="home-section">
         <h2>Professional Experience</h2>
@@ -42,7 +42,7 @@ import { contactEmail, linkedin, sitePath } from '../site';
           {career.map(({ organization, url, formerName, role, period, teamPlacement }) => (
             <li>
               <span class="period">{period}</span>
-              <div><strong><a class="plain-link" href={url}>{organization}</a></strong>{formerName && <span class="former-name"> · Formerly {formerName}</span>}<p>{role}</p>{teamPlacement && <p class="team-placement">{teamPlacement}</p>}</div>
+              <div><strong><a target="_blank" rel="noopener" class="plain-link" href={url}>{organization}</a></strong>{formerName && <span class="former-name"> · Formerly {formerName}</span>}<p>{role}</p>{teamPlacement && <p class="team-placement">{teamPlacement}</p>}</div>
             </li>
           ))}
         </ul>
@@ -54,7 +54,7 @@ import { contactEmail, linkedin, sitePath } from '../site';
           {education.map(({ institution, url, program, period }) => (
             <li>
               <span class="period">{period}</span>
-              <div><strong><a class="plain-link" href={url}>{institution}</a></strong><p>{program}</p></div>
+              <div><strong><a target="_blank" rel="noopener" class="plain-link" href={url}>{institution}</a></strong><p>{program}</p></div>
             </li>
           ))}
         </ul>
@@ -73,7 +73,7 @@ import { contactEmail, linkedin, sitePath } from '../site';
           {presentations.slice(0, 3).map(({ title, event, date, dateLabel, url }) => (
             <li>
               <time class="period" datetime={date}>{dateLabel}</time>
-              <div><strong>{url ? <a href={url}>{title}</a> : title}</strong>{event && <p>{event}</p>}</div>
+              <div><strong>{url ? <a target="_blank" rel="noopener" href={url}>{title}</a> : title}</strong>{event && <p>{event}</p>}</div>
             </li>
           ))}
         </ul>
